@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3ed">
+  <title>Service health</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/dashboard.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="masthead-title">
+        <span class="wordmark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div>
+          <h1>Service health</h1>
+          <p>Daily traffic, errors, and latency across the service fleet.</p>
+        </div>
+      </div>
+      <div class="coverage">
+        <span class="label">Data coverage</span>
+        <span id="coverage">—</span>
+      </div>
+    </header>
+
+    <form id="filters" class="filters" aria-label="Report filters">
+      <label class="filter-service"><span>Service</span>
+        <select name="service" disabled><option value="">All services</option></select>
+      </label>
+      <label>From<input type="date" name="from" required disabled></label>
+      <label>Through<input type="date" name="to" required disabled></label>
+      <button type="submit" disabled>Apply filters</button>
+      <button type="button" class="reset" id="reset" disabled>Reset</button>
+    </form>
+    <p id="status" class="status" role="status">Loading service data…</p>
+    <button id="retry" class="retry" type="button" hidden>Retry</button>
+
+    <div id="report" hidden>
+      <section class="overview" aria-labelledby="trend-heading">
+        <div class="trend">
+          <div class="trend-header">
+            <div>
+              <h2 id="trend-heading">Daily error rate</h2>
+              <p id="trend-scope"></p>
+            </div>
+            <span class="legend"><i aria-hidden="true"></i> In report</span>
+          </div>
+          <div class="chart" aria-hidden="true">
+            <div id="chart-axis" class="chart-axis"></div>
+            <div id="chart-bars" class="chart-bars"></div>
+            <div id="chart-dates" class="chart-dates"></div>
+          </div>
+          <p id="trend-summary" class="sr-only"></p>
+        </div>
+        <div class="attention" aria-labelledby="attention-heading">
+          <h2 class="label" id="attention-heading"></h2>
+          <p class="attention-value" id="attention-rate"></p>
+          <p class="attention-context" id="attention-service"></p>
+          <p class="attention-detail" id="attention-detail"></p>
+        </div>
+      </section>
+
+      <section aria-labelledby="metrics-heading">
+        <h2 id="metrics-heading" class="sr-only">Metrics for the selected range</h2>
+        <dl class="metrics">
+          <div><dt>Total requests</dt><dd id="requests"></dd><dd class="metric-note" id="requests-note"></dd></div>
+          <div><dt>Error rate</dt><dd id="errors"></dd><dd class="metric-note" id="errors-note"></dd></div>
+          <div><dt>Highest reported p95</dt><dd id="latency"></dd><dd class="metric-note" id="latency-note"></dd></div>
+        </dl>
+      </section>
+
+      <section class="breakdown" aria-labelledby="breakdown-heading">
+        <div class="breakdown-header">
+          <h2 id="breakdown-heading">Service breakdown</h2>
+          <p id="breakdown-scope"></p>
+        </div>
+        <p id="empty" class="empty" hidden>No observations match these filters.</p>
+        <div id="table-scroll" class="table-scroll" role="region" aria-label="Service observations" tabindex="0">
+          <table>
+            <caption class="sr-only">Daily service observations, newest first</caption>
+            <thead><tr>
+              <th scope="col">Date</th><th scope="col">Service</th><th scope="col">Region</th>
+              <th scope="col">Requests</th><th scope="col">Errors</th><th scope="col">Error rate</th><th scope="col">p95</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <footer>p95 is reported per observation. The summary shows the highest observed p95 in the selected range.</footer>
+    </div>
+  </main>
+</body>
+</html>
